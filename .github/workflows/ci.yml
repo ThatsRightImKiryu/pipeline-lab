@@ -1,0 +1,26 @@
+name: ci # Наименование пайплана
+
+on:
+  push:
+    branches: [main] # Триггер на пуш в мейн ветку репы
+
+permissions:
+  contents: read # Ограничения для раннера
+
+jobs:
+  lint-test: # Название джобы
+    runs-on: ubuntu-latest # Образ для раннера
+    steps:
+      # Использование отдельного готово экшена из репозитория в самом гитхабе
+      # Скачивает код на раннер
+      - uses: actions/checkout@v4 
+
+      - uses: actions/setup-python@v5 # Экшен, ставящий питон. Ниже параметры запуска
+        with:
+          python-version: "3.12"
+
+
+      - run: pip install -r app/requirements-dev.txt # Выполнение простого действия на раннере. Установка зависимосетй
+      - run: ruff check app  # Запуск линтера
+
+      - run: pytest app/tests -v # Запуск тестов
