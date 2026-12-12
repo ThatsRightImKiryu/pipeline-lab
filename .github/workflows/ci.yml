@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   lint-test: # Название джобы
-    runs-on: ubuntu-24.04-arm # Образ для раннера
+    runs-on: ubuntu-latest # Образ для раннера
     steps:
       # Использование отдельного готово экшена из репозитория в самом гитхабе
       # Скачивает код на раннер
@@ -28,7 +28,7 @@ jobs:
 
   docker:
     needs: lint-test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
 
