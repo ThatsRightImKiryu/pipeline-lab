@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5 # Экшен, ставящий питон. Ниже параметры запуска
         with:
           python-version: "3.12"
+          cache: pip  # Включаем кэширование pip
+          cache-dependency-path: app/requirements-dev.txt  # Файл для расчёта ключа кэша
 
 
       - run: pip install -r app/requirements-dev.txt # Выполнение простого действия на раннере. Установка зависимосетй
