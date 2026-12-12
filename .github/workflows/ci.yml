@@ -34,10 +34,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build image
-        run: |
-          docker build --build-arg APP_VERSION=${{ github.sha }} \
-            -t ghcr.io/thatsrightimkiryu/pipeline-lab:${{ github.sha }} app
+      - name: Set buildx
+        uses: setup-buildx-action@v3
+
+      - name: Build image with Buildx
+        uses: docker/build-push-action@v6
+        with:
+          context: app
+          load: true
+          build-args: APP_VERSION=${{ github.sha }}
+          tags: ghcr.io/thatsrightimkiryu/pipeline-lab:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
