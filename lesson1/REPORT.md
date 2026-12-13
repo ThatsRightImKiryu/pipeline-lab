@@ -2,52 +2,78 @@
 
 ## Шаг 0.
 
-![1797083608431](image/1797083608431.png)
+<p align="center">
+  <img src="image/1797083608431.png" width="50%">
+</p>
 
 Репозиторий [github.com/ThatsRightImKiryu/pipeline-lab](https://github.com/ThatsRightImKiryu/pipeline-lab)
 
-![1797083666338](image/1797083666338.png)
+<p align="center">
+  <img src="image/1797083666338.png" width="100%">
+</p>
 
-![alt text](image/image.png)
+<p align="center">
+  <img src="image/image.png" width="50%">
+</p>
 
-![alt text](image/image-1.png)
+<p align="center">
+  <img src="image/image-1.png" width="100%">
+</p>
 
 Надеюсь, токеном светить необязательно
 
-![alt text](image/image-2.png)
+<p align="center">
+  <img src="image/image-2.png" width="100%">
+</p>
 
-![alt text](image/image-3.png)
+<p align="center">
+  <img src="image/image-3.png" width="50%">
+</p>
 
 
 # Шаг 1
 
 Не особо зеленое
 
-![alt text](image/image-4.png)
+<p align="center">
+  <img src="image/image-4.png" width="100%">
+</p>
 
-![alt text](image/image-5.png)
+<p align="center">
+  <img src="image/image-5.png" width="100%">
+</p>
 
 Приложение живое, при запросе через браузера нет favicon, но вроде в данном случае ок
 
-![alt text](image/image-6.png)
+<p align="center">
+  <img src="image/image-6.png" width="50%">
+</p>
 
 # Шаг 2
 
-![alt text](image/image-7.png)
+<p align="center">
+  <img src="image/image-7.png" width="100%">
+</p>
 
 # Шаг 3
 
-![alt text](image/image-8.png)
+<p align="center">
+  <img src="image/image-8.png" width="100%">
+</p>
 
 # Шаг 4
 
 Хорошо, что пайплайн упал
 
-![alt text](image/image-9.png)
+<p align="center">
+  <img src="image/image-9.png" width="100%">
+</p>
 
 После фикса версии питона в докере все зеленое
 
-![alt text](image/image-10.png)
+<p align="center">
+  <img src="image/image-10.png" width="100%">
+</p>
 
 ## Шаг 5
 
@@ -55,17 +81,25 @@
 
 https://github.com/ThatsRightImKiryu/pipeline-lab/pkgs/container/pipeline-lab
 
-![alt text](image/image-11.png)
+<p align="center">
+  <img src="image/image-11.png" width="100%">
+</p>
 
 Теперь образ есть в packages репозитория
 
-![alt text](image/image-12.png)
+<p align="center">
+  <img src="image/image-12.png" width="50%">
+</p>
 
 ## Шаг 6
 
-![alt text](image/image-14.png)
+<p align="center">
+  <img src="image/image-14.png" width="100%">
+</p>
 
-![alt text](image/image-13.png)
+<p align="center">
+  <img src="image/image-13.png" width="100%">
+</p>
 
 ## Шаг 7
 
@@ -73,12 +107,18 @@ https://github.com/ThatsRightImKiryu/pipeline-lab/pkgs/container/pipeline-lab
 
 Переделал from на ubuntu-arm
 
-![alt text](image/image-15.png)
+<p align="center">
+  <img src="image/image-15.png" width="100%">
+</p>
 
 После махинаций все ок
 
-![alt text](image/image-16.png)
+<p align="center">
+  <img src="image/image-16.png" width="100%">
+</p>
 
 Приложение отдает хэш коммита
 
-![alt text](image/image-18.png)
+<p align="center">
+  <img src="image/image-18.png" width="50%">
+</p>
