@@ -16,9 +16,7 @@
   <img src="image/image-2.png" width="50%">
 </p>
 
-<p align="center">
-  <img src="image/image-3.png" width="100%">
-</p>
+
 
 ### Часть А
 
@@ -80,6 +78,8 @@ cache-dependency-path: app/requirements-dev.txt
   <img src="image/image-9.png" width="100%">
 </p>
 
+Кэш в дополнительных новых шагах использовался так как он позволяет переиспользовать настройки сборки и кэш BuildKit. Повторный запуск ускорился благодаря использованию ранее собранных слоёв образа. Первый запуск был 62с, второй 38с, третий 34с
+
 ## Задание 2
 
 В задании необходимо выполнить несколько условий
@@ -127,9 +127,7 @@ cache-dependency-path: app/requirements-dev.txt
 
 Образ собрался в релизах репозитория. Я чуток игрался с тегом 0.1.0, думаю некритично, если будет 0.1.1 вместо этого. В любом случае релиз собрался
 
-<p align="center">
-  <img src="image/image-13.png" width="100%">
-</p>
+![alt text](image/image-56.png)
 
 Для проверки sem ver образа необходимо подменить docker-compose
 ```yaml
@@ -469,11 +467,11 @@ smoke:
 ```
 
 Дополнительно между джобами нужно настроить outputs, для проверки нужных версий
-И первый прогон для smoke теста показал `curl: (56) Recv failure: Connection reset by peer`, насколько выяснил из-за того, что не успел запуститься контейнер. Можно решить sleep перед проверкой, либо параметрами curl на ретраи и delay. 
+И первый прогон для smoke теста показал `curl: (56) Recv failure: Connection reset by peer`, насколько выяснил из-за того, что не успел запуститься контейнер. В задании описано использовать ретраи, для curl это флаги
+`--retry 5 --retry-delay 2 --retry-all-errors`
 
 Выбрал первый вариант, так как он проще, не часто пользуюсь параметрами для curl, их надо вспоминать
 
-После sleep смоук-тест прошел
 
 <p align="center">
       <img src="image/image-19.png" width="50%">
@@ -972,4 +970,55 @@ Promotion в jfrog не выглядит сложно
 
 Добавляю коммит с отчетами и вешаю тег v1.0.0 для этой версии
 
+Дропнем broken.yaml
+
+![alt text](image/image-44.png)
+
+![alt text](image/image-42.png)
+
+Тегируем и пушим новую версию
+
+![alt text](image/image-47.png)
+
+Пайплайн зеленый, из воркфлоу только CI без broken
+
+![alt text](image/image-48.png)
+
+Релиз с тегом собрался https://github.com/ThatsRightImKiryu/pipeline-lab/tags
+
+![alt text](image/image-46.png)
+
+
+Все шаги пройдены
+
+![alt text](image/image-49.png)
+
+Проводим образ через промоушен
+
+Пулим образ, пушим в стейджинг
+
+![alt text](image/image-50.png)
+
+Кэш в artifactory присутствует
+
+<p align="center">
+      <img src="image/image-54.png" width="50%">
+    </p>
+
+
+Проводим промоушен в релиз
+
+![alt text](image/image-52.png)
+
+Меняем образ в докер композе
+```yaml
+- image: localhost:8081/docker-release-local/pipeline-lab:0.1.3
++ image: localhost:8081/docker-release-local/pipeline-lab:1.0.0
+```
+
+Получаем нужную версию на приложении
+
+![alt text](image/image-53.png)
+
+Вместо trivyignore был сделана почина докер образа
 
