@@ -111,8 +111,7 @@ jobs:
 
       - name: Check health
         run: |
-          sleep 5
-          curl -f http://localhost:8000/health
+          curl -f --retry 5 --retry-delay 2 --retry-all-errors http://localhost:8000/health
 
       - name: Check version
         run: |
