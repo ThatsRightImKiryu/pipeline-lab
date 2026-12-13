@@ -109,6 +109,7 @@ jobs:
 
       - name: Check health
         run: |
+          sleep 5
           curl http://localhost:8000/health
 
       - name: Check version
