@@ -3,6 +3,7 @@ name: ci # Наименование пайплана
 on:
   push:
     branches: [main] # Триггер на пуш в мейн ветку репы
+    tags: [v*]
 
 permissions:
   contents: read # Ограничения для раннера
@@ -34,6 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set docker metadata
+        id: docker-metadata # Id для обращения к результатам шага в последующем билде
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/thatsrightimkiryu/pipeline-lab
+          # enable=${{ github.ref == 'refs/heads/main' }} - условие задания для пуша именно в main с type=raw,value=latest
+          tags: |
+            type=sha,priority=300
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+
       - name: Set buildx
         uses: docker/setup-buildx-action@v3
 
@@ -42,15 +55,15 @@ jobs:
         with:
           context: app
           load: true
-          build-args: APP_VERSION=${{ github.sha }}
-          tags: ghcr.io/thatsrightimkiryu/pipeline-lab:${{ github.sha }}
+          build-args: APP_VERSION=${{ steps.docker-metadata.outputs.version }}
+          tags: ${{ steps.docker-metadata.outputs.tags }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: ghcr.io/thatsrightimkiryu/pipeline-lab:${{ github.sha }}
+          image-ref: ghcr.io/thatsrightimkiryu/pipeline-lab:${{ steps.docker-metadata.outputs.version }}
           severity: CRITICAL
           exit-code: "1"
 
@@ -66,7 +79,5 @@ jobs:
         with:
           context: app
           push: true
-          build-args: APP_VERSION=${{ github.sha }}
-          tags: |
-            ghcr.io/thatsrightimkiryu/pipeline-lab:${{ github.sha }}
-            ghcr.io/thatsrightimkiryu/pipeline-lab:latest
+          build-args: APP_VERSION=${{ steps.docker-metadata.outputs.version }}
+          tags: ${{ steps.docker-metadata.outputs.tags }}
