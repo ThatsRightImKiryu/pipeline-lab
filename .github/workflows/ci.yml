@@ -113,4 +113,4 @@ jobs:
 
       - name: Check version
         run: |
-          curl -s http://localhost:8000/ | jq -e --arg v "$VERSION" '.version == $v'
+          curl -s http://localhost:8000/ | jq -e '.version == env.VERSION'
