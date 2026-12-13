@@ -32,6 +32,8 @@ jobs:
   docker:
     needs: lint-test
     runs-on: ubuntu-24.04-arm
+    outputs:
+     version: ${{ steps.docker-metadata.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
